@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUDA — Leva. Muda. Resolve.</title>
+<meta name="description" content="MUDA — transporte de cargas em Luanda. Ligue, nós levamos o seu produto até ao destino. WhatsApp +244 934 220 605.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="vendor/three.min.js"></script>
+<style>
+:root{--ink:#111111;--paper:#F6F6F3;--amber:#F5AE08;--amber2:#FFBE2E;--line:rgba(17,17,17,.12);--fd:'Bebas Neue',Impact,sans-serif;--ft:'DM Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:var(--ft);background:#ECEAE6;color:var(--ink);overflow-x:hidden}
+a{color:inherit}img,svg{display:block}.wrap{width:min(1280px,92%);margin-inline:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(246,246,243,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--fd);font-size:2rem;letter-spacing:.06em;color:var(--ink)}
+.brand img{height:42px;width:auto;border-radius:6px}
+.links{display:flex;gap:24px;align-items:center}.links a{text-decoration:none;font-weight:800;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.92rem;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .25s,box-shadow .25s;font-family:var(--ft)}
+.btn-amber{background:var(--amber);color:var(--ink);box-shadow:0 10px 28px rgba(245,174,8,.28)}.btn-amber:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}.btn-line{background:transparent;border:2px solid rgba(17,17,17,.2);color:var(--ink)}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+/* hero */
+.hero{position:relative;min-height:100vh;padding:92px 0 30px;overflow:hidden;background:linear-gradient(180deg,#F3F2EE 0%,#E8E6E1 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.hero-ui{position:relative;z-index:5;pointer-events:none;min-height:calc(100vh - 122px);display:flex;flex-direction:column;justify-content:space-between}
+.hero-ui a,.hero-ui button,.hero-ui input,.hero-ui .panel{pointer-events:auto}
+.top-copy{max-width:620px;padding-top:20px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#666;margin-bottom:16px}
+.eyebrow:before{content:"";width:28px;height:3px;background:var(--amber);border-radius:2px}
+h1{font-family:var(--fd);font-size:clamp(3.8rem,8.5vw,7.8rem);line-height:.86;letter-spacing:.01em;margin-bottom:16px}
+h1 .amber{color:var(--amber)} h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lead{font-size:1.05rem;line-height:1.75;max-width:32rem;color:#3E3E3B;margin-bottom:24px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.bottom-hud{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:10px}
+.hint{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:12px 16px;font-size:.82rem;font-weight:700;color:#444;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.hint b{color:var(--ink)}
+.steps-live{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--ink);color:#fff;padding:10px 14px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.pill.amber{background:var(--amber);color:var(--ink)}
+/* story */
+.story{padding:100px 0;background:var(--paper);position:relative}
+.kicker{font-weight:800;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#777;margin-bottom:14px;display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:24px;height:3px;background:var(--amber)}
+h2{font-family:var(--fd);font-size:clamp(2.8rem,6vw,5rem);line-height:.9;letter-spacing:.01em;margin-bottom:18px}
+h2 .amber{color:var(--amber)}
+.sub{font-size:1.05rem;line-height:1.75;max-width:38rem;color:#444}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 24px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(0,0,0,.08)}
+.card .n{font-family:var(--fd);font-size:2.4rem;color:var(--amber);line-height:1;margin-bottom:10px}
+.card h3{font-family:var(--fd);font-size:1.8rem;letter-spacing:.02em;margin-bottom:8px}.card p{color:#555;line-height:1.65;font-size:.95rem}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+/* services dark */
+.services{padding:100px 0;background:var(--ink);color:#fff;overflow:hidden;position:relative}
+.services .kicker{color:#B8B8B4}.services .sub{color:#C8C8C4}
+.sgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-top:40px}
+.service-list{display:grid;gap:16px}
+.sitem{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.sitem .ico{width:48px;height:48px;border-radius:14px;background:var(--amber);color:var(--ink);display:grid;place-items:center;flex:none}
+.sitem h3{font-weight:800;font-size:1.02rem;margin-bottom:4px}.sitem p{color:#BEBEBA;line-height:1.6;font-size:.93rem}
+.big-cta{background:var(--amber);color:var(--ink);border-radius:28px;padding:34px 30px}
+.big-cta h3{font-family:var(--fd);font-size:3rem;line-height:.9;margin-bottom:12px}
+.big-cta p{font-weight:600;line-height:1.6;margin-bottom:20px;color:#3A2E00}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}}
+/* contact */
+.contact{padding:100px 0;background:#F0EFEB}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.perks{list-style:none;margin-top:26px;display:grid;gap:12px}
+.perks li{padding-left:30px;position:relative;font-weight:600;line-height:1.5;color:#333}
+.perks li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:4px;background:var(--amber);transform:rotate(45deg)}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.form-card h3{font-family:var(--fd);font-size:2.4rem;margin-bottom:6px}.form-card>p{color:#555;margin-bottom:8px}
+.field{margin-top:16px}.field label{display:block;font-weight:700;font-size:.84rem;margin-bottom:7px}
+.field input{width:100%;font:inherit;font-size:1rem;padding:14px 16px;border:2px solid rgba(17,17,17,.12);border-radius:14px;background:#FAFAF8;color:var(--ink);outline:none}
+.field input:focus{border-color:var(--amber)}
+.fmsg{min-height:1.2em;font-size:.86rem;font-weight:700;margin-top:10px;text-align:center;color:#B22}
+.success{display:none;text-align:center;padding:16px 0}.success.on{display:block}.form-card.done .fm{display:none}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}.hero-ui{min-height:auto;gap:24px}.top-copy{padding-top:10px}h1{font-size:clamp(3.6rem,14vw,6rem)}}
+footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+.foot .brand{color:#fff}.foot small{display:block;margin-top:10px;max-width:28rem;line-height:1.6}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:16px;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);z-index:99;background:var(--ink);color:#fff;border-radius:16px;padding:13px 20px;font-weight:700;font-size:.9rem;box-shadow:0 20px 40px rgba(0,0,0,.3);transition:transform .4s;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* rastreio */
+.track{padding:100px 0;background:#F6F6F3}
+.track-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin-top:36px}
+.track-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.06)}
+.track-card h3{font-family:var(--fd);font-size:2rem;margin-bottom:8px}
+.track-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.track-row input{flex:1;min-width:180px;font:inherit;font-size:1rem;padding:14px 16px;border:2px solid rgba(17,17,17,.12);border-radius:14px;background:#FAFAF8;outline:none}
+.track-row input:focus{border-color:var(--amber)}
+.track-note{margin-top:12px;font-size:.84rem;color:#666;line-height:1.6}
+.map-wrap{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#E8E6E1;min-height:460px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.map-wrap iframe{width:100%;height:460px;border:0;display:block}
+.map-overlay{position:absolute;inset:0;pointer-events:none}
+.sim-badge{position:absolute;left:16px;top:16px;z-index:5;background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.8rem;box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.sim-badge span{color:#1a8f4a}
+.truck-dot{position:absolute;width:18px;height:18px;background:var(--amber);border:3px solid #111;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.35);transform:translate(-50%,-50%);left:20%;top:70%;z-index:6}
+.truck-dot:after{content:"MUDA";position:absolute;left:22px;top:-8px;background:#111;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;z-index:4}
+.status-timeline{display:grid;gap:12px;margin-top:20px}
+.st{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;color:#666}
+.st .dot{width:12px;height:12px;border-radius:50%;background:#D8D8D4;margin-top:4px;flex:none}
+.st.on{color:var(--ink);font-weight:700}
+.st.on .dot{background:#1a8f4a;box-shadow:0 0 0 4px rgba(26,143,74,.15)}
+.st.active .dot{background:var(--amber);box-shadow:0 0 0 4px rgba(245,174,8,.18)}
+@media(max-width:900px){.track-grid{grid-template-columns:1fr}.map-wrap iframe{height:360px}.map-wrap{min-height:360px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#topo"><img src="assets/logo-muda.png" alt="MUDA logo">MUDA</a><nav class="links"><a href="#como">Como funciona</a><a href="#rastrear">Rastrear</a><a href="#servicos">Serviços</a><a class="btn btn-amber" href="https://wa.me/244934220605" target="_blank" rel="noopener">Pedir no WhatsApp</a></nav></div></header>
+
+<main id="topo">
+<section class="hero" id="hero">
+  <canvas id="scene" aria-label="Cena 3D isométrica: a carrinha MUDA leva uma encomenda de um ponto ao outro"></canvas>
+  <div class="wrap hero-ui">
+    <div class="top-copy">
+      <p class="eyebrow">Precisa levar? MUDA. · Luanda</p>
+      <h1>VOCÊ CHAMA.<br><span class="amber">A MUDA</span> <span class="outline">LEVA.</span></h1>
+      <p class="lead">Do ponto A ao ponto B, sem complicações. A MUDA transporta móveis, eletrodomésticos, caixas e mercadorias em Luanda — com cuidado.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="https://wa.me/244934220605" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="btn btn-line" href="#como">Ver como funciona</a>
+      </div>
+    </div>
+    <div class="bottom-hud">
+      <div class="hint" id="hint"><b>Mova o rato</b> para mudar o ângulo da câmara. <span style="color:#888">A carrinha já está a caminho.</span></div>
+      <div class="steps-live" aria-hidden="true">
+        <span class="pill amber" id="stA">● Recolha</span>
+        <span class="pill" id="stB">○ A caminho</span>
+        <span class="pill" id="stC">○ Entregue</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="como">
+  <div class="wrap">
+    <p class="kicker rv">Como funciona</p>
+    <h2 class="rv">Do seu ponto<br><span class="amber">ao destino.</span></h2>
+    <p class="sub rv">É simples: você chama, a MUDA recolhe e leva. Sem procurar carrinha, sem dor de cabeça.</p>
+    <div class="grid3">
+      <article class="card rv"><div class="n">01</div><h3>Chame a MUDA</h3><p>Fale connosco pelo WhatsApp e diga o que precisa levar e para onde.</p></article>
+      <article class="card rv"><div class="n">02</div><h3>Nós recolhemos</h3><p>A carrinha MUDA vai até si. Tratamos da sua carga com cuidado.</p></article>
+      <article class="card rv"><div class="n">03</div><h3>Entregue</h3><p>Levamos até ao destino, rápido e seguro. Resolvido.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <p class="kicker rv">O que levamos</p>
+    <h2 class="rv">Pequenas cargas.<br><span class="amber">Grandes soluções.</span></h2>
+    <div class="sgrid">
+      <div class="service-list">
+        <div class="sitem rv"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9z" stroke="currentColor" stroke-width="1.8"/></svg></div><div><h3>Móveis e eletrodomésticos</h3><p>Comprou? A MUDA leva. Do sofá ao frigorífico, com segurança.</p></div></div>
+        <div class="sitem rv"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div><div><h3>Caixas e mercadorias</h3><p>Encomendas e mercadorias entregues com rapidez.</p></div></div>
+        <div class="sitem rv"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M2 12h4m12 0h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></div><div><h3>Em Luanda, para o que você precisar</h3><p>Rápido, seguro e confiável. Sua carga, nosso cuidado.</p></div></div>
+      </div>
+      <div class="big-cta rv">
+        <h3>CHAME.<br>A GENTE<br>RESOLVE.</h3>
+        <p>Não procure uma carrinha. Fale com a MUDA agora.</p>
+        <a class="btn btn-dark" href="https://wa.me/244934220605" target="_blank" rel="noopener">WhatsApp: +244 934 220 605</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="track" id="rastrear">
+  <div class="wrap">
+    <p class="kicker rv">Rastrear entrega</p>
+    <h2 class="rv">Acompanhe a sua<br><span class="amber">mercadoria.</span></h2>
+    <p class="sub rv">Insira o código da entrega para ver o estado e a localização no mapa (simulação de acompanhamento).</p>
+    <div class="track-grid">
+      <div class="track-card rv">
+        <h3>Rastrear</h3>
+        <p style="color:#555;line-height:1.6">Digite o seu código MUDA.</p>
+        <div class="track-row">
+          <input id="trackCode" type="text" placeholder="Ex.: MUDA-2026" value="MUDA-2026" aria-label="Código de rastreio">
+          <button class="btn btn-amber" id="trackBtn" type="button">Rastrear</button>
+        </div>
+        <p class="track-note">Exemplo: <b>MUDA-2026</b>. Esta é uma demonstração visual (simulação), não um rastreio real por GPS.</p>
+        <div class="status-timeline" id="timeline">
+          <div class="st on" id="st1"><div class="dot"></div><div><b>Pedido confirmado</b><br><span style="font-weight:500">A MUDA recebeu o pedido.</span></div></div>
+          <div class="st on" id="st2"><div class="dot"></div><div><b>Mercadoria recolhida</b><br><span style="font-weight:500">A carrinha já recolheu a carga.</span></div></div>
+          <div class="st active" id="st3"><div class="dot"></div><div><b>Em andamento</b><br><span style="font-weight:500">A caminho do destino em Luanda.</span></div></div>
+          <div class="st" id="st4"><div class="dot"></div><div><b>Entregue</b><br><span style="font-weight:500">A MUDA resolve.</span></div></div>
+        </div>
+      </div>
+      <div class="map-wrap rv" id="mapWrap">
+        <div class="sim-badge">● <span id="simStatus">Em andamento</span> <span style="color:#777;font-weight:600">· simulação</span></div>
+        <iframe id="gmap" title="Mapa Google - acompanhamento MUDA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Luanda,Angola&z=12&output=embed"></iframe>
+        <div class="map-overlay" aria-hidden="true">
+          <svg class="route-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M 18 72 C 28 60 35 55 45 50 S 62 38 78 28" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="2 2" opacity=".45"/>
+            <path id="routeProgress" d="M 18 72 C 28 60 35 55 45 50 S 62 38 78 28" fill="none" stroke="#F5AE08" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 200"/>
+            <circle cx="18" cy="72" r="2.2" fill="#111"/><circle cx="18" cy="72" r="3.5" fill="none" stroke="#111" stroke-width=".5" opacity=".5"/>
+            <circle cx="78" cy="28" r="2.2" fill="#F5AE08"/><circle cx="78" cy="28" r="3.5" fill="none" stroke="#F5AE08" stroke-width=".5" opacity=".6"/>
+          </svg>
+          <div class="truck-dot" id="truckDot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="kicker rv">Contacto</p>
+      <h2 class="rv">A MUDA<br><span class="amber">resolve.</span></h2>
+      <p class="sub rv">Ligue ou mande mensagem. Diz o que precisa levar e nós tratamos do resto.</p>
+      <ul class="perks">
+        <li class="rv">Rápido e eficiente</li>
+        <li class="rv">Seguro e confiável</li>
+        <li class="rv">Sua carga, nosso cuidado</li>
+      </ul>
+      <p style="margin-top:26px;font-weight:800;font-size:1.15rem">+244 934 220 605</p>
+      <p style="color:#666;font-weight:600">Luanda, Angola</p>
+    </div>
+    <div class="form-card rv" id="fcard">
+      <div class="fm">
+        <h3>Pedir a MUDA</h3>
+        <p>O jeito mais rápido é pelo WhatsApp.</p>
+        <a class="btn btn-amber" style="width:100%;justify-content:center;margin-top:18px;padding:16px;font-size:1rem" href="https://wa.me/244934220605" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <div style="margin-top:22px;border-top:1px solid rgba(17,17,17,.12);padding-top:18px">
+          <p style="font-weight:700;font-size:.84rem;margin-bottom:8px">Ou deixe o seu contacto (guardamos localmente)</p>
+          <form id="waitForm" novalidate>
+            <div class="field"><label for="nome">O seu nome</label><input id="nome" name="nome" placeholder="Ex.: Maria Silva" autocomplete="name"></div>
+            <div class="field"><label for="tel">Telefone ou e-mail</label><input id="tel" name="tel" type="text" placeholder="Ex.: 9xx xxx xxx" autocomplete="tel"></div>
+            <p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
+            <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:8px;padding:15px" type="submit">Guardar contacto</button>
+          </form>
+        </div>
+      </div>
+      <div class="success" aria-live="polite">
+        <span style="display:inline-block;background:var(--ink);color:var(--amber);font-family:var(--fd);font-size:2rem;padding:8px 22px;border-radius:999px;margin-bottom:12px">✓</span>
+        <h3 style="font-family:var(--fd);font-size:2.4rem">Contacto guardado.</h3>
+        <p id="backName" style="margin-top:8px;font-weight:700"></p>
+        <p style="margin-top:8px;color:#555">Para pedir já, use o WhatsApp: +244 934 220 605.</p>
+        <a class="btn btn-dark" style="margin-top:14px;display:inline-flex" href="https://wa.me/244934220605" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#topo"><img src="assets/logo-muda.png" alt="MUDA logo" style="height:38px">MUDA</a><small>Leva. Muda. Resolve. Transporte rápido, seguro e sem complicações.</small></div><div style="font-weight:700;color:#fff;text-align:right">+244 934 220 605<br><span style="color:#A8A8A4;font-weight:600">Luanda, Angola</span></div></div><div class="copy"><span>© 2026 MUDA. Todos os direitos reservados.</span><span>Não procure uma carrinha. Chame a MUDA.</span></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // reveal
+  document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i%4*60)+"ms"});
+  if(reduced||!("IntersectionObserver" in window)){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("on")})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}})},{threshold:.1});document.querySelectorAll(".rv").forEach(function(e){io.observe(e)})}
+  // toast + form
+  var toast=document.getElementById("toast"),tt;function showToast(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},4000)}
+  var form=document.getElementById("waitForm");
+  form.addEventListener("submit",function(ev){ev.preventDefault();var nome=document.getElementById("nome").value.trim();var tel=document.getElementById("tel");var contato=tel.value.trim();var msg=document.getElementById("fmsg");if(!nome){msg.textContent="Escreva o seu nome.";return}if(contato.length<7){msg.textContent="Deixe um telefone ou e-mail válido.";return}document.getElementById("fcard").classList.add("done");document.getElementById("backName").textContent=nome.split(" ")[0]+", recebemos o seu contacto.";showToast("Obrigado, "+nome.split(" ")[0]+". Para pedir já, use o WhatsApp.");});
+
+
+  // rastreio simulacao
+  var trackBtn=document.getElementById('trackBtn');
+  var trackCode=document.getElementById('trackCode');
+  var truckDot=document.getElementById('truckDot');
+  var routeProgress=document.getElementById('routeProgress');
+  var simStatus=document.getElementById('simStatus');
+  var gmap=document.getElementById('gmap');
+  var trackT=0, trackRunning=true;
+  var routePts=[[18,72],[24,64],[30,58],[38,54],[45,50],[53,44],[62,38],[70,33],[78,28]];
+  function lerp(a,b,t){return a+(b-a)*t}
+  function ptAt(p){var n=routePts.length-1; var i=Math.min(n-1,Math.floor(p*n)); var t=(p*n)-i; return [lerp(routePts[i][0],routePts[i+1][0],t), lerp(routePts[i][1],routePts[i+1][1],t)];}
+  function setStep(active){
+    var ids=['st1','st2','st3','st4'];
+    ids.forEach(function(id,i){var el=document.getElementById(id); if(!el) return; el.className='st'+(i<active?' on':'')+(i===active?' active':'');});
+  }
+  function updateTrack(){
+    if(!trackRunning || reduced) return;
+    trackT += 0.0018;
+    var p=(Math.sin(trackT)*0.5+0.5); // 0..1
+    var pt=ptAt(p);
+    if(truckDot){ truckDot.style.left=pt[0]+'%'; truckDot.style.top=pt[1]+'%'; }
+    if(routeProgress){ routeProgress.setAttribute('stroke-dasharray', (p*120)+' 200'); }
+    if(p<0.05){ setStep(1); if(simStatus) simStatus.textContent='Recolhida'; }
+    else if(p<0.92){ setStep(2); if(simStatus) simStatus.textContent='Em andamento'; }
+    else { setStep(3); if(simStatus) simStatus.textContent='Quase a chegar'; }
+    requestAnimationFrame(updateTrack);
+  }
+  if(!reduced) requestAnimationFrame(updateTrack);
+  else { setStep(2); if(truckDot){truckDot.style.left='45%';truckDot.style.top='50%';} }
+
+  function doTrack(){
+    var code=(trackCode.value||'').trim().toUpperCase();
+    if(!code){ showToast('Escreva o código de rastreio. Ex.: MUDA-2026'); return; }
+    trackT=0; trackRunning=true;
+    // center map around Luanda (demo); keeps Google Maps default look
+    var q=encodeURIComponent('Luanda, Angola');
+    gmap.src='https://www.google.com/maps?q='+q+'&z=13&output=embed';
+    showToast('A mostrar simulação para '+code+'.');
+    if(!reduced) requestAnimationFrame(updateTrack);
+  }
+  trackBtn.addEventListener('click', doTrack);
+  trackCode.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doTrack(); }});
+  // 3D
+  function start3D(THREE){
+    var canvas=document.getElementById("scene");
+    var hero=document.getElementById("hero");
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setClearColor(0x000000,0);
+    renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    var W=1,H=1; function rs(){W=canvas.clientWidth||window.innerWidth;H=canvas.clientHeight||window.innerHeight;renderer.setSize(W,H,false)}
+    rs();
+
+    var scene=new THREE.Scene();
+    // fog for depth
+    scene.fog=new THREE.Fog(0xECEAE6, 18, 42);
+
+    var aspect=W/H, d=10;
+    var camera=new THREE.OrthographicCamera(-d*aspect,d*aspect,d,-d,0.1,100);
+    var camBase={x:18,y:16,z:18};
+    var camTarget=new THREE.Vector3(0,0,0);
+    function setCam(){camera.position.set(camBase.x,camBase.y,camBase.z); camera.lookAt(camTarget); camera.updateProjectionMatrix();}
+    setCam();
+
+    // lights
+    scene.add(new THREE.AmbientLight(0xffffff,.78));
+    var sun=new THREE.DirectionalLight(0xffffff,.95); sun.position.set(12,20,10); sun.castShadow=true;
+    sun.shadow.mapSize.set(1024,1024);
+    sun.shadow.camera.left=-20;sun.shadow.camera.right=20;sun.shadow.camera.top=20;sun.shadow.camera.bottom=-20;
+    scene.add(sun);
+    var fill=new THREE.DirectionalLight(0xF5AE08,.25); fill.position.set(-10,8,-6); scene.add(fill);
+
+    // ground
+    var ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60), new THREE.MeshStandardMaterial({color:0xE7E5E0,roughness:1}));
+    ground.rotation.x=-Math.PI/2; ground.position.y=-0.01; ground.receiveShadow=true; scene.add(ground);
+
+    // road path (a route)
+    function addRoad(x,z,w,dpt){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,.06,dpt), new THREE.MeshStandardMaterial({color:0xD8D6D1,roughness:.95}));
+      m.position.set(x,.03,z); m.receiveShadow=true; scene.add(m); return m;
+    }
+    // main cross roads
+    addRoad(0,0,28,3.2); addRoad(0,0,3.2,28);
+    addRoad(-8,6,12,3.2); addRoad(8,-6,12,3.2);
+    // road markings
+    function dash(x,z,rx,rz){
+      var m=new THREE.Mesh(new THREE.BoxGeometry(rx?.8:2.2,.02,rz?.8:0.25), new THREE.MeshBasicMaterial({color:0xF5AE08,transparent:true,opacity:.55}));
+      m.position.set(x,.07,z); scene.add(m);
+    }
+    for(var i=-12;i<=12;i+=3){dash(i,0,2.2,0.25); dash(0,i,0.25,2.2);}
+    for(var i=-12;i<=-4;i+=3) dash(i,6,2.2,0.25);
+    for(var i=4;i<=12;i+=3) dash(i,-6,2.2,0.25);
+
+    function box(w,h,d,col,x,y,z,rx,ry,rz){
+      var mat=new THREE.MeshStandardMaterial({color:col,roughness:.75,metalness:.05});
+      var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+      m.position.set(x,y,z); if(rx)m.rotation.x=rx; if(ry)m.rotation.y=ry; if(rz)m.rotation.z=rz;
+      m.castShadow=true; m.receiveShadow=true; scene.add(m); return m;
+    }
+
+    // buildings (isometric city blocks)
+    var bcols=[0xF7F7F5,0xF0EFEB,0xE3E1DC,0xDAD8D2,0xFFF8E6];
+    function building(x,z,w,dpt,h,col){
+      var b=box(w,h,dpt,col||bcols[Math.floor(Math.random()*bcols.length)],x,h/2,z);
+      // roof accent
+      box(w+.05,.12,dpt+.05,0xF5AE08,x,h+.06,z);
+      // windows
+      var rows=Math.max(1,Math.floor(h/1.4));
+      for(var r=0;r<rows;r++){
+        for(var c=-1;c<=1;c++){
+          if(Math.random()>.35){
+            var wy=.8+r*1.2;
+            var wx=x+c*(w*0.22);
+            var wz=z+dpt/2+.01;
+            var win=new THREE.Mesh(new THREE.PlaneGeometry(.35,.45),new THREE.MeshBasicMaterial({color:Math.random()>.5?0xF5D36A:0xCFE3EE}));
+            win.position.set(wx,wy,wz); scene.add(win);
+            var win2=win.clone(); win2.position.set(wx,wy,z-dpt/2-.01); win2.rotation.y=Math.PI; scene.add(win2);
+          }
+        }
+      }
+      return b;
+    }
+    // layout
+    building(-9,-9,4,4,5.5,0xF6F5F2);
+    building(-4,-10,3,3,3.5,0xEEEDEA);
+    building(9,-10,4,4,6.5,0xF7F6F3);
+    building(10,9,5,4,4.5,0xF2F1EE);
+    building(-10,10,4,4,4,0xEFEDEA);
+    building(4,10,3,3,7,0xF6F5F1);
+    building(-4,10,2.5,2.5,2.8,0xFFF6D8);
+    building(10,3,3,3,3.2,0xECEAE6);
+    building(-10,-3,3,3,3.8,0xECEAE6);
+
+    // trees
+    function tree(x,z){
+      box(.25,1,.25,0x8B6A4B,x,.5,z);
+      var crown=new THREE.Mesh(new THREE.CylinderGeometry(0,.9,1.6,5), new THREE.MeshStandardMaterial({color:0x7FA36A,roughness:.9}));
+      crown.position.set(x,1.6,z); crown.castShadow=true; scene.add(crown);
+      var c2=crown.clone(); c2.scale.set(.7,.7,.7); c2.position.set(x,2.2,z); scene.add(c2);
+    }
+    [[-6,-4],[-2,-6],[2,5],[6,3],[6,-10],[-6,4],[-12,-10],[12,12]].forEach(function(p){tree(p[0],p[1])});
+
+    // point markers A and B
+    function marker(x,z,label,col){
+      var ring=new THREE.Mesh(new THREE.RingGeometry(.7,1,40), new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.35,side:THREE.DoubleSide}));
+      ring.rotation.x=-Math.PI/2; ring.position.set(x,.08,z); scene.add(ring);
+      var pin=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.8,16), new THREE.MeshStandardMaterial({color:col}));
+      pin.position.set(x,.9,z); scene.add(pin);
+      var ball=new THREE.Mesh(new THREE.SphereGeometry(.28,18,18), new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.2}));
+      ball.position.set(x,1.9,z); scene.add(ball);
+      // label plate
+      var plate=new THREE.Mesh(new THREE.BoxGeometry(2.2,.7,.1), new THREE.MeshStandardMaterial({color:0x111111}));
+      plate.position.set(x,2.8,z); scene.add(plate);
+      return {ring:ring,ball:ball,plate:plate,x:x,z:z};
+    }
+    var mA=marker(-8,6,"A",0xF5AE08);
+    var mB=marker(8,-6,"B",0x111111);
+    mB.plate.material=new THREE.MeshStandardMaterial({color:0xF5AE08});
+    // simple "A" and "B" using small boxes (no font dependency)
+    function letterA(x,z){box(.08,.35,.12,0x111111,x-.12,2.8,z+.08);box(.08,.35,.12,0x111111,x+.12,2.8,z+.08);box(.25,.06,.12,0x111111,x,2.82,z+.08);box(.25,.06,.12,0x111111,x,2.62,z+.08);}
+    function letterB(x,z){box(.08,.35,.12,0x111111,x-.1,2.8,z+.08);box(.18,.06,.12,0x111111,x+.02,2.96,z+.08);box(.18,.06,.12,0x111111,x+.02,2.8,z+.08);box(.18,.06,.12,0x111111,x+.02,2.64,z+.08);box(.06,.12,.12,0x111111,x+.12,2.88,z+.08);box(.06,.12,.12,0x111111,x+.12,2.72,z+.08);}
+    letterA(-8,6); letterB(8,-6);
+
+    // package at A
+    var pkg=new THREE.Group();
+    var pkgBox=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9), new THREE.MeshStandardMaterial({color:0xD8A86A,roughness:.9}));
+    pkgBox.castShadow=true; pkg.add(pkgBox);
+    var tape1=new THREE.Mesh(new THREE.BoxGeometry(.92,.12,.92), new THREE.MeshStandardMaterial({color:0xF5AE08}));
+    pkg.add(tape1);
+    var tape2=new THREE.Mesh(new THREE.BoxGeometry(.12,.92,.92), new THREE.MeshStandardMaterial({color:0xF5AE08}));
+    pkg.add(tape2);
+    pkg.position.set(-8,.45,6); scene.add(pkg);
+
+    // destination pad
+    var pad=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.08,28), new THREE.MeshStandardMaterial({color:0xF5AE08,roughness:.7}));
+    pad.position.set(8,.04,-6); pad.receiveShadow=true; scene.add(pad);
+
+    // MUDA mini-truck (cab-over, caçamba aberta) - conforme descrição
+    var van=new THREE.Group();
+    var vWhite=new THREE.MeshStandardMaterial({color:0xF5F7F8,roughness:.35,metalness:.1});
+    var vDark=new THREE.MeshStandardMaterial({color:0x1f2428,roughness:.7,metalness:.25});
+    var vAmber=new THREE.MeshStandardMaterial({color:0xF2B705,roughness:.45,metalness:.15});
+    var vGlass=new THREE.MeshStandardMaterial({color:0x1b2228,roughness:.08,metalness:.2,transparent:true,opacity:.82});
+    var vSilver=new THREE.MeshStandardMaterial({color:0xB8C0C8,roughness:.25,metalness:.7});
+    var vTire=new THREE.MeshStandardMaterial({color:0x181818,roughness:.95,metalness:.05});
+    function vbox(w,h,d,mat,x,y,z,parent){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||van).add(m);return m}
+
+    // chassis
+    vbox(3.9,.22,1.4,vDark,0,.42,0);
+    // front bumper
+    vbox(.18,.28,1.5,vDark,1.95,.38,0);
+    // rear bumper
+    vbox(.14,.22,1.5,vDark,-1.95,.36,0);
+
+    // CABIN (cab-over, short front)
+    var cabin=new THREE.Group(); cabin.position.set(1.15,0,0); van.add(cabin);
+    // main cabin body
+    vbox(1.25,1.25,1.55,vWhite,0,1.15,0,cabin);
+    // roof slight bevel block
+    vbox(1.05,.12,1.45,vWhite,0,1.82,0,cabin);
+    // lower step
+    vbox(1.3,.35,1.6,vWhite,0,.55,0,cabin);
+    // windshield
+    vbox(.08,.75,1.35,vGlass,.62,1.35,0,cabin);
+    // side windows
+    vbox(.9,.55,.04,vGlass,-.05,1.35,.78,cabin);
+    vbox(.9,.55,.04,vGlass,-.05,1.35,-.78,cabin);
+    // front grille
+    vbox(.06,.45,.9,new THREE.MeshStandardMaterial({color:0x2a2f33,roughness:.6,metalness:.3}),.66,.85,0,cabin);
+    // grille slats
+    for(var gi=0;gi<4;gi++){vbox(.07,.04,.82,new THREE.MeshStandardMaterial({color:0x6a7075,metalness:.5,roughness:.3}),.67,.72+gi*.1,0,cabin)}
+    // emblem
+    vbox(.07,.1,.18,vSilver,.68,.95,0,cabin);
+    // headlights
+    vbox(.07,.2,.32,new THREE.MeshStandardMaterial({color:0xFFF6C8,emissive:0xFFF1B8,emissiveIntensity:.7}),.67,.62,.48,cabin);
+    vbox(.07,.2,.32,new THREE.MeshStandardMaterial({color:0xFFF6C8,emissive:0xFFF1B8,emissiveIntensity:.7}),.67,.62,-.48,cabin);
+    // indicators
+    vbox(.07,.1,.18,new THREE.MeshStandardMaterial({color:0xF5AE08,emissive:0xF5AE08,emissiveIntensity:.3}),.67,.62,.68,cabin);
+    vbox(.07,.1,.18,new THREE.MeshStandardMaterial({color:0xF5AE08,emissive:0xF5AE08,emissiveIntensity:.3}),.67,.62,-.68,cabin);
+    // mirrors
+    vbox(.08,.12,.28,vDark,.25,1.35,.92,cabin);
+    vbox(.08,.12,.28,vDark,.25,1.35,-.92,cabin);
+    // door handles
+    vbox(.18,.04,.05,vDark,-.15,1.05,.8,cabin);
+    vbox(.18,.04,.05,vDark,-.15,1.05,-.8,cabin);
+    // MUDA decal on doors (canvas texture)
+    function mudaDecal(){
+      var c=document.createElement('canvas'); c.width=256; c.height=96;
+      var ctx=c.getContext('2d');
+      ctx.fillStyle='#F5AE08'; ctx.fillRect(0,0,256,96);
+      ctx.fillStyle='#111111'; ctx.font='bold 72px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('MUDA',128,52);
+      var tex=new THREE.CanvasTexture(c); tex.needsUpdate=true; return tex;
+    }
+    var decalMat=new THREE.MeshBasicMaterial({map:mudaDecal()});
+    var d1=new THREE.Mesh(new THREE.PlaneGeometry(.85,.32), decalMat); d1.position.set(-.05,1.0,.785); cabin.add(d1);
+    var d2=new THREE.Mesh(new THREE.PlaneGeometry(.85,.32), decalMat); d2.position.set(-.05,1.0,-.785); d2.rotation.y=Math.PI; cabin.add(d2);
+
+    // BED (caçamba aberta)
+    var bed=new THREE.Group(); bed.position.set(-0.75,0,0); van.add(bed);
+    // bed floor
+    vbox(2.4,.14,1.6,new THREE.MeshStandardMaterial({color:0xE8E8E4,roughness:.7}),0,.62,0,bed);
+    // side walls
+    vbox(2.4,.55,.08,vWhite,0,.95,.76,bed);
+    vbox(2.4,.55,.08,vWhite,0,.95,-.76,bed);
+    // front wall (behind cabin)
+    vbox(.08,.75,1.6,vWhite,1.16,1.0,0,bed);
+    // rear gate
+    vbox(.08,.55,1.6,vWhite,-1.16,.95,0,bed);
+    // amber accent base
+    vbox(2.45,.1,1.65,vAmber,0,.52,0,bed);
+    // hinges/latches
+    vbox(.06,.08,.12,vDark,-1.16,.72,.5,bed); vbox(.06,.08,.12,vDark,-1.16,.72,-.5,bed);
+
+    // CARGO in bed (sofa, fridge, boxes)
+    var cargo=new THREE.Group(); cargo.position.set(-0.75,0,0); van.add(cargo); van.userData.cargo=cargo;
+    // fridge/appliance (tall white box at front)
+    vbox(.7,1.35,.9,vWhite,.55,1.36,0,cargo);
+    vbox(.72,.04,.92,vDark,.55,2.05,0,cargo); // top edge
+    vbox(.05,.25,.3,vSilver,.91,1.45,.15,cargo); // handle
+    // sofa
+    var sofaMat=new THREE.MeshStandardMaterial({color:0xCBB89D,roughness:.9});
+    vbox(1.1,.35,1.0,sofaMat,-.55,0.86,0,cargo); // seat
+    vbox(1.1,.7,.22,sofaMat,-.55,1.2,-.39,cargo); // back
+    vbox(.22,.55,1.0,sofaMat,-.99,1.0,0,cargo); // arm
+    vbox(.22,.55,1.0,sofaMat,-.11,1.0,0,cargo); // arm
+    // cardboard boxes
+    var boxMat=new THREE.MeshStandardMaterial({color:0xC89D6C,roughness:.95});
+    var tapeMat=new THREE.MeshStandardMaterial({color:0xDAB98A,roughness:.9});
+    function cbox(w,h,d,x,y,z){var g=new THREE.Group();g.position.set(x,y,z);var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),boxMat);m.castShadow=true;m.receiveShadow=true;g.add(m);var t=new THREE.Mesh(new THREE.BoxGeometry(w+.02,.03,d+.02),tapeMat);t.position.y=h*.1;g.add(t);cargo.add(g);return g}
+    cbox(.55,.45,.5,-.7,1.28,.15);
+    cbox(.45,.4,.45,-.25,1.25,.35);
+    cbox(.5,.35,.5,-.55,1.72,.1);
+
+    // wheels
+    var wheels=[];
+    [[1.15,.32,.85],[1.15,.32,-.85],[-1.25,.32,.85],[-1.25,.32,-.85]].forEach(function(p){
+      var g=new THREE.Group(); g.position.set(p[0],p[1],p[2]);
+      var tire=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.28,22), vTire); tire.rotation.x=Math.PI/2; tire.castShadow=true; g.add(tire);
+      var rim=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.3,16), vSilver); rim.rotation.x=Math.PI/2; g.add(rim);
+      var hub=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.31,12), new THREE.MeshStandardMaterial({color:0x888e94,metalness:.6,roughness:.3})); hub.rotation.x=Math.PI/2; g.add(hub);
+      van.add(g); wheels.push(g);
+    });
+    // shadow
+    var shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.0), new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.12}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=.02; van.add(shadow);
+    van.position.set(-8,0,6); scene.add(van);
+
+    // route curve (A -> along road -> B)
+    var curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-8,0,6),
+      new THREE.Vector3(-8,0,2),
+      new THREE.Vector3(-8,0,0),
+      new THREE.Vector3(-4,0,0),
+      new THREE.Vector3(0,0,0),
+      new THREE.Vector3(4,0,0),
+      new THREE.Vector3(8,0,0),
+      new THREE.Vector3(8,0,-2),
+      new THREE.Vector3(8,0,-6)
+    ], false, 'catmullrom', 0.05);
+
+    // route line
+    var pts=curve.getPoints(120);
+    var lineGeo=new THREE.BufferGeometry().setFromPoints(pts.map(function(p){return new THREE.Vector3(p.x,.09,p.z)}));
+    var routeLine=new THREE.Line(lineGeo, new THREE.LineBasicMaterial({color:0xF5AE08,transparent:true,opacity:.0}));
+    scene.add(routeLine);
+
+    // dashed route visible
+    for(var i=0;i<pts.length;i+=4){
+      var p=pts[i];
+      var dot=new THREE.Mesh(new THREE.CircleGeometry(.12,12), new THREE.MeshBasicMaterial({color:0xF5AE08,transparent:true,opacity:.35}));
+      dot.rotation.x=-Math.PI/2; dot.position.set(p.x,.075,p.z); scene.add(dot);
+    }
+
+    // mouse camera control
+    var targetYaw=0, targetPitch=0, yaw=0, pitch=0;
+    function onMove(e){
+      var rect=hero.getBoundingClientRect();
+      var x=( (e.clientX-rect.left)/rect.width - .5 );
+      var y=( (e.clientY-rect.top)/rect.height - .5 );
+      targetYaw = x * 0.85;   // rotate around
+      targetPitch = y * 0.35;
+    }
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', function(){targetYaw=0;targetPitch=0;});
+
+    // touch
+    hero.addEventListener('touchmove', function(e){ if(e.touches[0]) onMove(e.touches[0]); }, {passive:true});
+
+    // status pills
+    var stA=document.getElementById('stA'), stB=document.getElementById('stB'), stC=document.getElementById('stC');
+    function setStatus(s){
+      [stA,stB,stC].forEach(function(el,i){el.className='pill'+(i===s?' amber':''); el.textContent=(i===s?'● ':'○ ')+['Recolha','A caminho','Entregue'][i];});
+    }
+
+    var t=0; var progress=0; var phase='pickup'; var wait=0;
+    function frame(){
+      requestAnimationFrame(frame);
+      if(!reduced) t+=0.016;
+      // smooth camera
+      yaw += (targetYaw-yaw)*0.05;
+      pitch += (targetPitch-pitch)*0.05;
+      var radius=26;
+      var baseAngle=Math.PI/4 + yaw;
+      var elev=16 - pitch*4;
+      camera.position.set(Math.cos(baseAngle)*radius, elev, Math.sin(baseAngle)*radius);
+      camera.lookAt(0,0,0);
+      // keep ortho size responsive
+      aspect=(W||1)/(H||1);
+      var dd = W<700 ? 11 : 9.5;
+      camera.left=-dd*aspect; camera.right=dd*aspect; camera.top=dd; camera.bottom=-dd;
+      camera.updateProjectionMatrix();
+
+      if(reduced){
+        var p=curve.getPointAt(0.45); var p2=curve.getPointAt(0.46);
+        van.position.set(p.x,0,p.z); van.rotation.y=Math.atan2(p2.x-p.x,p2.z-p.z)+Math.PI/2;
+        pkg.visible=false; if(van.userData.cargo) van.userData.cargo.visible=true;
+        renderer.render(scene,camera); return;
+      }
+
+      // animation state machine
+      var cargoG=van.userData.cargo;
+      if(phase==='pickup'){
+        wait+=0.016; setStatus(0);
+        van.position.set(-8,0,6);
+        // face the road
+        var p0=curve.getPointAt(0); var p1=curve.getPointAt(0.02);
+        van.rotation.y=Math.atan2(p1.x-p0.x,p1.z-p0.z)+Math.PI/2;
+        van.position.y=Math.sin(t*2)*.02;
+        pkg.visible=true; pkg.position.set(-8.8,.45+Math.abs(Math.sin(t*2))*0.08,6.8); pkg.rotation.y=t*0.8;
+        if(cargoG) cargoG.visible=false;
+        if(wait>1.8){phase='drive'; wait=0; progress=0; if(cargoG) cargoG.visible=true; pkg.visible=false;}
+      } else if(phase==='drive'){
+        progress += 0.0022; if(progress>1) progress=1;
+        setStatus(1);
+        var p=curve.getPointAt(progress);
+        var p2=curve.getPointAt(Math.min(1,progress+0.01));
+        van.position.set(p.x, Math.sin(t*5)*.015, p.z);
+        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) + Math.PI/2;
+        if(cargoG) cargoG.visible=true;
+        pkg.visible=false;
+        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= 0.08;});});
+        if(progress>=1){phase='drop'; wait=0;}
+      } else if(phase==='drop'){
+        wait+=0.016; setStatus(2);
+        van.position.set(8,0,-6);
+        var pe=curve.getPointAt(1); var pe2=curve.getPointAt(0.98);
+        van.rotation.y=Math.atan2(pe.x-pe2.x,pe.z-pe2.z)+Math.PI/2;
+        if(cargoG) cargoG.visible=false;
+        pkg.visible=true;
+        var drop=Math.min(1,wait/0.8);
+        var py=1.2 + (0.45-1.2)*easeOut(drop);
+        pkg.position.set(8+.6*drop,py,-6-0.8*drop); pkg.rotation.y += 0.02;
+        if(wait>2.2){phase='return'; wait=0; progress=0;}
+      } else if(phase==='return'){
+        progress += 0.0032; if(progress>1) progress=1;
+        setStatus(1);
+        var pr=1-progress;
+        var p=curve.getPointAt(pr);
+        var p2=curve.getPointAt(Math.max(0,pr-0.01));
+        van.position.set(p.x, Math.sin(t*5)*.015, p.z);
+        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) + Math.PI/2;
+        pkg.visible=false; if(cargoG) cargoG.visible=false;
+        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= 0.1;});});
+        if(progress>=1){phase='pickup'; wait=0;}
+      }
+
+      // pulse markers
+      mA.ring.scale.setScalar(1+Math.sin(t*2)*.08); mB.ring.scale.setScalar(1+Math.sin(t*2+1)*.08);
+
+      renderer.render(scene,camera);
+    }
+    function easeOut(x){return 1-Math.pow(1-x,3)}
+
+    // handle resize
+    addEventListener('resize', function(){rs();});
+    rs();
+    // start
+    requestAnimationFrame(frame);
+
+  }
+  if(window.THREE){ try{ start3D(window.THREE); }catch(err){ console.warn('3D fallback',err); var c=document.getElementById('scene'); if(c) c.style.display='none'; var h=document.getElementById('hero'); h.style.background='linear-gradient(180deg,#F3F2EE,#E2DDD5)'; } }
+  else { var c=document.getElementById('scene'); if(c) c.style.display='none'; var h=document.getElementById('hero'); h.style.background='linear-gradient(180deg,#F3F2EE,#E2DDD5)'; }
+})();
+</script>
+</body>
+</html>
