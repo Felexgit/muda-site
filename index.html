@@ -23,20 +23,50 @@ header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(246,246,24
 @media(max-width:760px){.links a:not(.btn){display:none}}
 /* hero */
 .hero{position:relative;min-height:100vh;padding:92px 0 30px;overflow:hidden;background:#FFFFFF}
-#scene{position:absolute;top:2%;right:0;bottom:0;left:28%;width:72%;height:96%;display:block;z-index:1;background:transparent !important}
-.hero-fade{position:absolute;top:0;bottom:0;left:28%;width:22%;z-index:3;pointer-events:none;background:linear-gradient(90deg,#FFFFFF 0%,rgba(255,255,255,.96) 12%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.18) 68%,rgba(255,255,255,0) 100%)}
+.hero-fallback{position:absolute;top:15%;right:.5%;bottom:5%;left:auto;width:52%;z-index:0;transition:opacity .6s;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 90%,transparent 100%)}
+.hero-fallback svg{width:100%;height:100%}
+.hero.webgl-ok .hero-fallback{opacity:0}
+@media(prefers-reduced-motion:reduce){.hero-fallback *{animation:none!important}}
+@media(max-width:900px){.hero{display:flex;flex-direction:column}.hero-ui{order:1}#scene{order:2}.hero-fallback{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:58vh;min-height:360px;margin-top:10px;order:3}.hero.webgl-ok .hero-fallback{display:none}}
+#scene{position:absolute;top:13%;right:.5%;bottom:5%;left:auto;width:52%;height:82%;display:block;z-index:1;background:transparent !important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 96%,transparent 100%)}
+.hero-fade{position:absolute;top:0;bottom:0;left:33%;width:27%;z-index:3;pointer-events:none;background:linear-gradient(90deg,#FFFFFF 0%,rgba(255,255,255,.97) 18%,rgba(255,255,255,.84) 36%,rgba(255,255,255,.58) 54%,rgba(255,255,255,.3) 72%,rgba(255,255,255,.09) 88%,rgba(255,255,255,0) 100%)}
+/* véu suave nos contornos da cena (topo, base e lados fundem no branco) */
+.hero-vignette{position:absolute;top:4%;right:0;bottom:0;width:56%;z-index:2;pointer-events:none;background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,0) 14%,rgba(255,255,255,0) 86%,#FFFFFF 100%),linear-gradient(90deg,rgba(255,255,255,0) 90%,#FFFFFF 100%)}
+@media(max-width:900px){.hero-vignette{display:none}#scene,.hero-fallback{-webkit-mask-image:none!important;mask-image:none!important}}
 .hero-ui{position:relative;z-index:5;pointer-events:none;min-height:calc(100vh - 122px);display:flex;flex-direction:column;justify-content:space-between}
 .hero-ui a,.hero-ui button,.hero-ui input,.hero-ui .panel{pointer-events:auto}
 .top-copy{max-width:560px;padding-top:20px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#666;margin-bottom:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#666;margin-bottom:28px}
 .eyebrow:before{content:"";width:28px;height:3px;background:var(--amber);border-radius:2px}
-h1{font-family:var(--fd);font-size:clamp(3.8rem,8.5vw,7.8rem);line-height:.86;letter-spacing:.01em;margin-bottom:16px}
+h1{font-family:var(--fd);font-size:clamp(3.4rem,7.6vw,7rem);line-height:.95;letter-spacing:.01em;margin-bottom:18px;padding-top:.09em}
 h1 .amber{color:var(--amber)} h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
 .lead{font-size:1.05rem;line-height:1.75;max-width:32rem;color:#3E3E3B;margin-bottom:24px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .bottom-hud{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-bottom:10px;max-width:30%}
 .hint{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:12px 16px;font-size:.82rem;font-weight:700;color:#444;box-shadow:0 10px 30px rgba(0,0,0,.06)}
 .hint b{color:var(--ink)}
+/* widgets de notificação sobre a cena 3D */
+.hw-stack{position:absolute;top:13%;right:1.5%;width:min(218px,38vw);z-index:6;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hw-live{align-self:flex-end;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;font-weight:800;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.18);transform-origin:top center;animation:hwSwing 3.4s ease-in-out infinite}
+.hw-live i{width:9px;height:9px;border-radius:50%;background:#37D67A;display:block;animation:hwPulse 1.4s ease-in-out infinite}
+@keyframes hwPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+@keyframes hwSwing{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.hw-main{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(17,17,17,.1);border-radius:16px;padding:10px 12px;box-shadow:0 18px 36px rgba(0,0,0,.13);transform-origin:top center}
+.hw-main.pop{animation:hwPop .6s cubic-bezier(.22,1,.36,1)}
+@keyframes hwPop{0%{transform:translateY(10px) scale(.94) rotate(-1.4deg);opacity:0}60%{transform:translateY(-4px) scale(1.02) rotate(.7deg);opacity:1}100%{transform:none;opacity:1}}
+.hw-row{display:flex;gap:9px;align-items:center}
+.hw-ico{width:36px;height:36px;flex:none;border-radius:11px;background:var(--amber);color:var(--ink);display:grid;place-items:center;font-size:1rem;box-shadow:0 8px 18px rgba(245,174,8,.4);animation:hwBob 2.2s ease-in-out infinite}
+.hw-ico svg{width:18px;height:18px}
+@keyframes hwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hw-title{font-weight:800;font-size:.86rem;line-height:1.25;color:var(--ink)}
+.hw-sub{font-size:.72rem;font-weight:600;color:#666;line-height:1.4;margin-top:2px}
+.hw-barwrap{height:7px;border-radius:99px;background:rgba(17,17,17,.09);overflow:hidden;margin-top:9px}
+.hw-bar{height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,var(--amber2),var(--amber));transition:width .35s linear}
+.hw-meta{display:flex;justify-content:space-between;margin-top:7px;font-size:.72rem;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:.06em}
+.hw-meta b{color:var(--ink)}
+.hw-chip{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:#fff;border:1px solid rgba(17,17,17,.1);border-radius:999px;padding:7px 11px;font-weight:800;font-size:.72rem;color:var(--ink);box-shadow:0 14px 28px rgba(0,0,0,.1);transform-origin:top left;animation:hwSwing 4s ease-in-out infinite}
+.hw-chip .ok{width:20px;height:20px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;font-size:.7rem;flex:none}
+@media(max-width:900px){.hw-stack{position:relative;top:auto;right:auto;width:min(430px,92%);margin:10px auto 0;order:4}}
 .steps-live{display:flex;gap:10px;flex-wrap:wrap}
 .pill{background:var(--ink);color:#fff;padding:10px 14px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.04em}
 .pill.amber{background:var(--amber);color:var(--ink)}
@@ -113,12 +143,66 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#topo"><img src="assets/logo-muda.png" alt="MUDA logo">MUDA</a><nav class="links"><a href="#como">Como funciona</a><a href="#rastrear">Rastrear</a><a href="#servicos">Serviços</a><a class="btn btn-amber" href="https://wa.me/244934220605" target="_blank" rel="noopener">Pedir no WhatsApp</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#topo" aria-label="MUDA"><img src="assets/logo-muda.png" alt="MUDA logo"></a><nav class="links"><a href="#como">Como funciona</a><a href="#rastrear">Rastrear</a><a href="#servicos">Serviços</a><a class="btn btn-amber" href="https://wa.me/244934220605" target="_blank" rel="noopener">Pedir no WhatsApp</a></nav></div></header>
 
 <main id="topo">
 <section class="hero" id="hero">
   <canvas id="scene" aria-label="Cena 3D isométrica: a carrinha MUDA leva uma encomenda de um ponto ao outro"></canvas>
+  <div class="hero-fallback" aria-hidden="true">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa ilustrado: carrinha MUDA do ponto A ao ponto B">
+      <defs>
+        <linearGradient id="fbGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBF8"/><stop offset="1" stop-color="#EFEDE6"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="800" height="600" fill="none"/>
+      <!-- blocks -->
+      <g fill="#F1EFE9" stroke="#DDDAD1"><rect x="60" y="60" width="170" height="130" rx="10"/><rect x="300" y="50" width="150" height="120" rx="10"/><rect x="540" y="70" width="190" height="130" rx="10"/><rect x="70" y="380" width="160" height="140" rx="10"/><rect x="560" y="400" width="180" height="130" rx="10"/></g>
+      <!-- roads -->
+      <g fill="#E3E0D8"><rect x="110" y="230" width="600" height="64"/><rect x="368" y="40" width="64" height="520"/></g>
+      <g stroke="#F5AE08" stroke-width="5" stroke-dasharray="22 16" opacity=".65"><line x1="120" y1="262" x2="700" y2="262"/><line x1="400" y1="50" x2="400" y2="550"/></g>
+      <!-- buildings -->
+      <g>
+        <g><rect x="90" y="95" width="86" height="105" fill="#F7F6F2" stroke="#D8D5CC"/><polygon points="90,95 108,78 194,78 176,95" fill="#E86A17"/><g fill="#7FB6D9"><rect x="102" y="112" width="16" height="20"/><rect x="128" y="112" width="16" height="20"/><rect x="154" y="112" width="16" height="20"/><rect x="102" y="144" width="16" height="20"/><rect x="128" y="144" width="16" height="20"/><rect x="154" y="144" width="16" height="20"/></g></g>
+        <g><rect x="330" y="80" width="110" height="135" fill="#F3F1EA" stroke="#D8D5CC"/><polygon points="330,80 348,63 458,63 440,80" fill="#E8E5DC"/><g fill="#F5D36A"><rect x="346" y="98" width="18" height="22"/><rect x="378" y="98" width="18" height="22"/><rect x="410" y="98" width="18" height="22"/><rect x="346" y="134" width="18" height="22"/><rect x="378" y="134" width="18" height="22"/><rect x="410" y="134" width="18" height="22"/></g></g>
+        <g><rect x="580" y="100" width="100" height="120" fill="#F7F6F2" stroke="#D8D5CC"/><polygon points="580,100 598,83 698,83 680,100" fill="#111"/><g fill="#C9DCE8"><rect x="596" y="118" width="18" height="24"/><rect x="626" y="118" width="18" height="24"/><rect x="656" y="118" width="18" height="24"/></g></g>
+        <g><rect x="600" y="415" width="120" height="110" fill="#F3F1EA" stroke="#D8D5CC"/><polygon points="600,415 618,398 738,398 720,415" fill="#F5AE08"/><g fill="#C9DCE8"><rect x="618" y="432" width="18" height="22"/><rect x="650" y="432" width="18" height="22"/><rect x="618" y="464" width="18" height="22"/><rect x="650" y="464" width="18" height="22"/></g></g>
+      </g>
+      <!-- trees -->
+      <circle cx="718" cy="62" r="34" fill="#F5AE08" opacity=".9"><animate attributeName="r" values="30;36;30" dur="3.2s" repeatCount="indefinite"/></circle>
+      <g fill="#FFFFFF" opacity=".95"><ellipse cx="180" cy="70" rx="52" ry="20"/><ellipse cx="215" cy="58" rx="34" ry="16"/><ellipse cx="470" cy="52" rx="44" ry="17"/><ellipse cx="500" cy="42" rx="28" ry="13"/></g>
+      <g><circle cx="270" cy="180" r="24" fill="#5FA244"/><circle cx="500" cy="170" r="20" fill="#6FA84F"/><circle cx="270" cy="430" r="22" fill="#5FA244"/><circle cx="490" cy="450" r="18" fill="#86C06C"/><circle cx="262" cy="172" r="10" fill="#86C06C"/><circle cx="494" cy="163" r="8" fill="#A5D68F"/></g>
+      <g fill="#E86A17"><circle cx="310" cy="330" r="6"/><circle cx="540" cy="330" r="6"/><circle cx="310" cy="300" r="5" fill="#FFBE2E"/><circle cx="540" cy="300" r="5" fill="#F5AE08"/></g>
+      <!-- route -->
+      <path d="M150 430 L150 262 L400 262 L400 262 L650 262 L650 180" fill="none" stroke="#F5AE08" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 18" opacity=".95"/>
+      <!-- markers A / B -->
+      <g><circle id="fbGlowA" cx="150" cy="430" r="40" fill="#22C55E" opacity=".22"/><circle id="fbRingA" cx="150" cy="430" r="30" fill="none" stroke="#22C55E" stroke-width="5" opacity=".85"/><rect id="fbPlateA" x="122" y="368" width="56" height="34" rx="8" fill="#22C55E"/><text id="fbTextA" x="150" y="392" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#FFFFFF">A</text><rect x="140" y="402" width="20" height="18" fill="#C89D6C" stroke="#A87F4F"/></g>
+      <g><circle id="fbGlowB" cx="650" cy="180" r="40" fill="#2E8BFF" opacity=".22"/><circle id="fbRingB" cx="650" cy="180" r="30" fill="none" stroke="#2E8BFF" stroke-width="5" opacity=".85"/><rect id="fbPlateB" x="622" y="118" width="56" height="34" rx="8" fill="#2E8BFF"/><text id="fbTextB" x="650" y="142" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="22" fill="#FFFFFF">B</text></g>
+      <!-- van -->
+      <g>
+        <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" path="M150 430 L150 262 L650 262 L650 190"/>
+        <g transform="scale(1.35)">
+        <ellipse cx="0" cy="22" rx="62" ry="10" fill="#000" opacity=".12"/>
+        <rect x="-58" y="-34" width="78" height="44" rx="6" fill="#F5F7F8" stroke="#C9CDD2"/>
+        <polygon points="20,-34 44,-34 58,-12 58,10 20,10" fill="#F5F7F8" stroke="#C9CDD2"/>
+        <rect x="26" y="-28" width="24" height="18" fill="#1B2228"/>
+        <rect x="-58" y="2" width="116" height="8" fill="#F5AE08"/>
+        <text x="-19" y="-6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="19" fill="#111">MUDA</text>
+        <circle cx="-34" cy="14" r="11" fill="#181818"/><circle cx="38" cy="14" r="11" fill="#181818"/>
+        <circle cx="-34" cy="14" r="5" fill="#B8C0C8"/><circle cx="38" cy="14" r="5" fill="#B8C0C8"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hw-stack" aria-live="polite">
+    <span class="hw-live"><i></i> Ao vivo · Luanda</span>
+    <div class="hw-main" id="hwMain">
+      <div class="hw-row"><div class="hw-ico" id="hwIcon">▣</div><div><div class="hw-title" id="hwTitle">Entrega em processamento</div><div class="hw-sub" id="hwSub">A preparar a recolha no ponto A.</div></div></div>
+      <div class="hw-barwrap"><div class="hw-bar" id="hwBar"></div></div>
+      <div class="hw-meta"><span id="hwStep">Recolha</span><span><b id="hwPct">0%</b> do caminho</span></div>
+    </div>
+    <span class="hw-chip"><span class="ok">✓</span> Entrega segura, do A ao B</span>
+  </div>
   <div class="wrap hero-ui">
     <div class="top-copy">
       <p class="eyebrow">Precisa levar? MUDA. · Luanda</p>
@@ -268,6 +352,79 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
   form.addEventListener("submit",function(ev){ev.preventDefault();var nome=document.getElementById("nome").value.trim();var tel=document.getElementById("tel");var contato=tel.value.trim();var msg=document.getElementById("fmsg");if(!nome){msg.textContent="Escreva o seu nome.";return}if(contato.length<7){msg.textContent="Deixe um telefone ou e-mail válido.";return}document.getElementById("fcard").classList.add("done");document.getElementById("backName").textContent=nome.split(" ")[0]+", recebemos o seu contacto.";showToast("Obrigado, "+nome.split(" ")[0]+". Para pedir já, use o WhatsApp.");});
 
 
+  // SFX do cenário 3D: som suave enquanto o rato está por cima da cena
+  var sfxCtx=null, sfxHover=false, sfxLastTick=0;
+  function sfxEnsure(){
+    try{
+      if(!sfxCtx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; sfxCtx=new AC(); }
+      if(sfxCtx.state==='suspended') sfxCtx.resume();
+      return sfxCtx;
+    }catch(e){ return null; }
+  }
+  function sfxTone(f0,f1,dur,vol,type,delay){
+    var ctx=sfxCtx; if(!ctx) return;
+    var t=ctx.currentTime+(delay||0), o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+dur+.02);
+  }
+  function sfxMove(){
+    var ctx=sfxEnsure(); if(!ctx) return;
+    var now=performance.now(); if(now-sfxLastTick<150) return; sfxLastTick=now;
+    var r=heroRect(), fx=r.width?((sfxEv.clientX-r.left)/r.width):.5, fy=r.height?((sfxEv.clientY-r.top)/r.height):.5;
+    sfxTone(340+fx*320-fy*80, 300+fx*260, .09, .035);
+  }
+  var sfxEv={clientX:0,clientY:0};
+  function heroRect(){ var h=document.getElementById('hero'); return h?h.getBoundingClientRect():{left:0,top:0,width:1,height:1}; }
+  function overScene(x,y){
+    var els=[document.getElementById('scene'),document.querySelector('.hero-fallback')];
+    for(var i=0;i<els.length;i++){ var el=els[i]; if(!el||el.offsetParent===null&&el.style.display==='none') continue; var r=el.getBoundingClientRect(); if(r.width>10&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom) return true; }
+    return false;
+  }
+  function sfxEnter(e){
+    sfxEv=e; if(!overScene(e.clientX,e.clientY)) return;
+    if(!sfxEnsure()) return;
+    if(!sfxHover){ sfxHover=true; document.getElementById('hero').dataset.sfx='on'; sfxTone(380,760,.22,.09); sfxLastTick=performance.now(); }
+  }
+  function sfxOnMove(e){
+    sfxEv=e;
+    if(overScene(e.clientX,e.clientY)){ if(!sfxHover) sfxEnter(e); else sfxMove(); }
+    else if(sfxHover){ sfxHover=false; document.getElementById('hero').dataset.sfx='off'; sfxTone(520,240,.16,.06); }
+  }
+  function sfxLeave(){
+    if(sfxHover){ sfxHover=false; var h=document.getElementById('hero'); if(h) h.dataset.sfx='off'; if(sfxCtx) sfxTone(520,240,.16,.06); }
+  }
+  // --- Composição SFX por fases da entrega ---
+  var sfxEng=null, sfxArriveFired=false, sfxRetFired=false;
+  function sfxEngineStart(base){
+    if(!sfxEnsure()||sfxEng) return;
+    var ctx=sfxCtx, o1=ctx.createOscillator(), o2=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain();
+    o1.type='sawtooth'; o2.type='square'; o1.frequency.value=base; o2.frequency.value=base*0.5;
+    f.type='lowpass'; f.frequency.value=260; f.Q.value=2;
+    lfo.frequency.value=7; lg.gain.value=base*0.08; lfo.connect(lg); lg.connect(o1.frequency);
+    g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.04,ctx.currentTime+.5);
+    o1.connect(f); o2.connect(f); f.connect(g); g.connect(ctx.destination);
+    o1.start(); o2.start(); lfo.start();
+    sfxEng={o1:o1,o2:o2,lfo:lfo,g:g};
+  }
+  function sfxEngineStop(){
+    if(!sfxEng||!sfxCtx) { sfxEng=null; return; }
+    var e=sfxEng, t=sfxCtx.currentTime;
+    e.g.gain.cancelScheduledValues(t); e.g.gain.setValueAtTime(e.g.gain.value,t); e.g.gain.linearRampToValueAtTime(.0001,t+.25);
+    try{ e.o1.stop(t+.3); e.o2.stop(t+.3); e.lfo.stop(t+.3); }catch(err){}
+    sfxEng=null;
+  }
+  function sfxPickup(){ sfxTone(170,65,.16,.16); sfxTone(920,700,.06,.07,'triangle',.05); sfxTone(380,760,.2,.06,'sine',.1); }
+  function sfxArrive(base){ sfxTone(base,base,.16,.1,'triangle'); sfxTone(base*1.5,base*1.5,.22,.1,'triangle',.11); }
+  function sfxThud(){ sfxTone(140,55,.14,.12); }
+  function sfxSuccess(){
+    [523,659,784,1047].forEach(function(fr,i){ sfxTone(fr,fr,.28,.11,'triangle',i*.09); });
+    sfxTone(1568,1568,.3,.05,'sine',.38); sfxTone(2093,2093,.34,.04,'sine',.47);
+  }
+  document.addEventListener('pointermove', sfxOnMove, {passive:true});
+  document.addEventListener('pointerleave', sfxLeave);
+  document.addEventListener('pointerdown', function(e){ sfxEv=e; sfxEnsure(); if(overScene(e.clientX,e.clientY)) sfxEnter(e); }, {passive:true});
+
   // rastreio simulacao
   var trackBtn=document.getElementById('trackBtn');
   var trackCode=document.getElementById('trackCode');
@@ -314,13 +471,18 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
   function start3D(THREE){
     var canvas=document.getElementById("scene");
     var hero=document.getElementById("hero");
-    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:"low-power"});
+    var webglOk=false;
+    function markWebglOk(){ if(!webglOk){ webglOk=true; hero.classList.add("webgl-ok"); } }
+    canvas.addEventListener("webglcontextlost", function(e){ e.preventDefault(); hero.classList.remove("webgl-ok"); canvas.style.visibility="hidden"; });
+    canvas.addEventListener("webglcontextrestored", function(){ canvas.style.visibility="visible"; });
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.setClearColor(0x000000,0);
     renderer.setClearAlpha(0);
     renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    var W=1,H=1; function rs(){W=canvas.clientWidth||window.innerWidth;H=canvas.clientHeight||window.innerHeight;renderer.setSize(W,H,false)}
+    var W=1,H=1; function rs(){var r=canvas.getBoundingClientRect();W=Math.floor(r.width)||Math.floor(canvas.clientWidth)||Math.floor(window.innerWidth*0.72);H=Math.floor(r.height)||Math.floor(canvas.clientHeight)||Math.floor(window.innerHeight*0.9); if(W<10)W=10; if(H<10)H=10; renderer.setSize(W,H,false); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));}
     rs();
+    window.addEventListener('resize', rs);
 
     var scene=new THREE.Scene();
     // no fog: keep scene clear/transparent
@@ -369,11 +531,13 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
     }
 
     // buildings (isometric city blocks)
-    var bcols=[0xF7F7F5,0xF0EFEB,0xE3E1DC,0xDAD8D2,0xFFF8E6];
+    var bcols=[0xFFF3D6,0xFFE3A3,0xF7F7F5,0xF3E2C7,0xEFE9DC,0xFFD97A,0xF6E8D8];
+    var roofCols=[0xF5AE08,0x111111,0xE86A17,0xFFBE2E,0xB07D2B,0xF5AE08,0x333333];
+    var bIdx=0;
     function building(x,z,w,dpt,h,col){
-      var b=box(w,h,dpt,col||bcols[Math.floor(Math.random()*bcols.length)],x,h/2,z);
-      // roof accent
-      box(w+.05,.12,dpt+.05,0xF5AE08,x,h+.06,z);
+      var b=box(w,h,dpt,col||bcols[bIdx%bcols.length],x,h/2,z);
+      // roof accent (paleta MUDA: âmbar, laranja, tinta)
+      box(w+.05,.14,dpt+.05,roofCols[bIdx++%roofCols.length],x,h+.06,z);
       // windows
       var rows=Math.max(1,Math.floor(h/1.4));
       for(var r=0;r<rows;r++){
@@ -382,7 +546,7 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
             var wy=.8+r*1.2;
             var wx=x+c*(w*0.22);
             var wz=z+dpt/2+.01;
-            var win=new THREE.Mesh(new THREE.PlaneGeometry(.35,.45),new THREE.MeshBasicMaterial({color:Math.random()>.5?0xF5D36A:0xCFE3EE}));
+            var win=new THREE.Mesh(new THREE.PlaneGeometry(.35,.45),new THREE.MeshBasicMaterial({color:Math.random()>.5?0xFFC93C:0x7FB6D9}));
             win.position.set(wx,wy,wz); scene.add(win);
             var win2=win.clone(); win2.position.set(wx,wy,z-dpt/2-.01); win2.rotation.y=Math.PI; scene.add(win2);
           }
@@ -401,14 +565,34 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
     building(10,3,3,3,3.2,0xECEAE6);
     building(-10,-3,3,3,3.8,0xECEAE6);
 
-    // trees
+    // trees (mais vivos, balançam com o vento)
+    var trees=[];
     function tree(x,z){
-      box(.25,1,.25,0x8B6A4B,x,.5,z);
-      var crown=new THREE.Mesh(new THREE.CylinderGeometry(0,.9,1.6,5), new THREE.MeshStandardMaterial({color:0x7FA36A,roughness:.9}));
-      crown.position.set(x,1.6,z); crown.castShadow=true; scene.add(crown);
-      var c2=crown.clone(); c2.scale.set(.7,.7,.7); c2.position.set(x,2.2,z); scene.add(c2);
+      var g=new THREE.Group(); g.position.set(x,0,z); scene.add(g); trees.push(g);
+      var trunk=new THREE.Mesh(new THREE.BoxGeometry(.25,1,.25), new THREE.MeshStandardMaterial({color:0x8B6A4B,roughness:.9}));
+      trunk.position.set(0,.5,0); trunk.castShadow=true; g.add(trunk);
+      var crown=new THREE.Mesh(new THREE.CylinderGeometry(0,.95,1.7,5), new THREE.MeshStandardMaterial({color:0x5FA244,roughness:.9}));
+      crown.position.set(0,1.7,0); crown.castShadow=true; g.add(crown);
+      var c2=new THREE.Mesh(new THREE.CylinderGeometry(0,.65,1.2,5), new THREE.MeshStandardMaterial({color:0x86C06C,roughness:.9}));
+      c2.position.set(0,2.45,0); c2.castShadow=true; g.add(c2);
     }
-    [[-6,-4],[-2,-6],[2,5],[6,3],[6,-10],[-6,4],[-12,-10],[12,12]].forEach(function(p){tree(p[0],p[1])});
+    [[-6,-4],[-2,-6],[2,5],[6,3],[6,-10],[-6,4],[-12,-10],[12,12],[-3,7],[5,-4]].forEach(function(p){tree(p[0],p[1])});
+
+    // clouds a derivar sobre a cidade
+    var clouds=[];
+    function cloud(x,y,z,s){
+      var g=new THREE.Group();
+      var m=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95});
+      [[0,0,0,1.1],[1.1,-.1,.2,.75],[-1,-.08,-.15,.8],[.3,.35,0,.7]].forEach(function(p){
+        var b=new THREE.Mesh(new THREE.SphereGeometry(p[3],14,10),m); b.position.set(p[0],p[1],p[2]); b.scale.y=.55; g.add(b);
+      });
+      g.position.set(x,y,z); g.scale.setScalar(s); scene.add(g); clouds.push(g); return g;
+    }
+    cloud(-9,10.5,-9,1); cloud(3,11.5,-12,.8); cloud(-2,10.8,-13,.7);
+
+    // cones âmbar junto à estrada (detalhe vivo)
+    function cone(x,z){var c=new THREE.Mesh(new THREE.ConeGeometry(.22,.55,12), new THREE.MeshStandardMaterial({color:0xE86A17,roughness:.7})); c.position.set(x,.28,z); c.castShadow=true; scene.add(c); var band=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.12,12), new THREE.MeshBasicMaterial({color:0xffffff})); band.position.set(x,.3,z); scene.add(band);}
+    cone(-6.6,1.9); cone(2,1.9); cone(6.6,1.9); cone(9.7,-3);
 
     // point markers A and B
     function marker(x,z,label,col){
@@ -416,15 +600,19 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
       ring.rotation.x=-Math.PI/2; ring.position.set(x,.08,z); scene.add(ring);
       var pin=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.8,16), new THREE.MeshStandardMaterial({color:col}));
       pin.position.set(x,.9,z); scene.add(pin);
-      var ball=new THREE.Mesh(new THREE.SphereGeometry(.28,18,18), new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.2}));
+      var ball=new THREE.Mesh(new THREE.SphereGeometry(.28,18,18), new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.9}));
       ball.position.set(x,1.9,z); scene.add(ball);
+      // halo de lâmpada acesa + luz real sobre o ponto
+      var halo=new THREE.Mesh(new THREE.SphereGeometry(.62,18,18), new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,depthWrite:false}));
+      halo.position.set(x,1.9,z); scene.add(halo);
+      var lamp=new THREE.PointLight(col,1.1,7,1.6); lamp.position.set(x,2.1,z); scene.add(lamp);
       // label plate
-      var plate=new THREE.Mesh(new THREE.BoxGeometry(2.2,.7,.1), new THREE.MeshStandardMaterial({color:0x111111}));
+      var plate=new THREE.Mesh(new THREE.BoxGeometry(2.2,.7,.1), new THREE.MeshStandardMaterial({color:0x111111,emissive:col,emissiveIntensity:.12}));
       plate.position.set(x,2.8,z); scene.add(plate);
-      return {ring:ring,ball:ball,plate:plate,x:x,z:z};
+      return {ring:ring,ball:ball,halo:halo,lamp:lamp,plate:plate,x:x,z:z};
     }
-    var mA=marker(-8,6,"A",0xF5AE08);
-    var mB=marker(8,-6,"B",0x111111);
+    var mA=marker(-8,6,"A",0x2E8BFF);
+    var mB=marker(8,-6,"B",0xF5AE08);
     mB.plate.material=new THREE.MeshStandardMaterial({color:0xF5AE08});
     // simple "A" and "B" using small boxes (no font dependency)
     function letterA(x,z){box(.08,.35,.12,0x111111,x-.12,2.8,z+.08);box(.08,.35,.12,0x111111,x+.12,2.8,z+.08);box(.25,.06,.12,0x111111,x,2.82,z+.08);box(.25,.06,.12,0x111111,x,2.62,z+.08);}
@@ -554,7 +742,7 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
     // shadow
     var shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.0), new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.12}));
     shadow.rotation.x=-Math.PI/2; shadow.position.y=.02; van.add(shadow);
-    van.position.set(-8,0,6); scene.add(van);
+    van.position.set(-8,0,6); van.scale.setScalar(1.3); scene.add(van);
 
     // route curve (A -> along road -> B)
     var curve=new THREE.CatmullRomCurve3([
@@ -575,16 +763,18 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
     var routeLine=new THREE.Line(lineGeo, new THREE.LineBasicMaterial({color:0xF5AE08,transparent:true,opacity:.0}));
     scene.add(routeLine);
 
-    // dashed route visible
+    // dashed route visible (pulsa ao longo do caminho)
+    var routeDots=[];
     for(var i=0;i<pts.length;i+=4){
       var p=pts[i];
-      var dot=new THREE.Mesh(new THREE.CircleGeometry(.12,12), new THREE.MeshBasicMaterial({color:0xF5AE08,transparent:true,opacity:.35}));
-      dot.rotation.x=-Math.PI/2; dot.position.set(p.x,.075,p.z); scene.add(dot);
+      var dot=new THREE.Mesh(new THREE.CircleGeometry(.14,12), new THREE.MeshBasicMaterial({color:0xF5AE08,transparent:true,opacity:.45}));
+      dot.rotation.x=-Math.PI/2; dot.position.set(p.x,.075,p.z); scene.add(dot); routeDots.push(dot);
     }
 
     // mouse camera control
     var targetYaw=0, targetPitch=0, yaw=0, pitch=0;
     function onMove(e){
+      if(reduced) return;
       var rect=hero.getBoundingClientRect();
       var x=( (e.clientX-rect.left)/rect.width - .5 );
       var y=( (e.clientY-rect.top)/rect.height - .5 );
@@ -597,16 +787,60 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
     // touch
     hero.addEventListener('touchmove', function(e){ if(e.touches[0]) onMove(e.touches[0]); }, {passive:true});
 
+    // widgets de notificação (sincronizados com as fases da carrinha)
+    var hwMain=document.getElementById('hwMain'), hwIcon=document.getElementById('hwIcon'), hwTitle=document.getElementById('hwTitle'), hwSub=document.getElementById('hwSub'), hwBar=document.getElementById('hwBar'), hwStep=document.getElementById('hwStep'), hwPct=document.getElementById('hwPct');
+    var hwCur='';
+    var HW={
+      pickup:{icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg>',title:'Estamos a recolher a sua entrega',sub:'Entrega em processamento · a preparar no ponto A.',step:'Recolha',pct:4},
+      road:{icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h5l3 3v3h-8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>',title:'Estamos a caminho',sub:'A levar a sua encomenda para o ponto B, em Luanda.',step:'A caminho',pct:0},
+      arriving:{icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',title:'Já chegamos!',sub:'Quase no destino — a preparar a entrega no ponto B.',step:'A chegar',pct:92},
+      done:{icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',title:'Entrega feita com sucesso',sub:'A MUDA resolve. Obrigado pela confiança!',step:'Entregue',pct:100},
+      back:{icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg>',title:'A regressar para nova recolha',sub:'Pronto para a próxima entrega.',step:'A caminho',pct:40}
+    };
+    function showWidget(key,pct){
+      if(hwCur!==key){
+        hwCur=key; var w=HW[key]; if(!w||!hwMain) return;
+        hwIcon.innerHTML=w.icon; hwTitle.textContent=w.title; hwSub.textContent=w.sub; hwStep.textContent=w.step;
+        hwIcon.style.background=(key==='done')?'#1FA855':'var(--amber)'; hwIcon.style.color=(key==='done')?'#fff':'var(--ink)';
+        hwMain.classList.remove('pop'); void hwMain.offsetWidth; hwMain.classList.add('pop');
+      }
+      if(hwBar&&typeof pct==='number'){ var pp=Math.max(2,Math.min(100,Math.round(pct))); hwBar.style.width=pp+'%'; if(hwPct) hwPct.textContent=pp+'%'; }
+    }
     // status pills
     var stA=document.getElementById('stA'), stB=document.getElementById('stB'), stC=document.getElementById('stC');
     function setStatus(s){
       [stA,stB,stC].forEach(function(el,i){el.className='pill'+(i===s?' amber':''); el.textContent=(i===s?'● ':'○ ')+['Recolha','A caminho','Entregue'][i];});
     }
+    // pontos A/B como lâmpadas: azul/amarelo acesas, verde quando a carrinha chega
+    var LAMP={blue:0x2E8BFF,yellow:0xF5AE08,green:0x22C55E};
+    function setLamp(mk,hex){
+      mk.ball.material.color.setHex(hex); mk.ball.material.emissive.setHex(hex);
+      mk.ring.material.color.setHex(hex); mk.halo.material.color.setHex(hex); mk.lamp.color.setHex(hex);
+      if(mk.plate.material&&mk.plate.material.emissive){ mk.plate.material.color.setHex(hex); mk.plate.material.emissive.setHex(hex); }
+    }
+    var lampState='';
+    function setLamps(state){
+      if(lampState===state) return; lampState=state;
+      if(state==='pickup'){ setLamp(mA,LAMP.green); setLamp(mB,LAMP.blue); }
+      else if(state==='drive'){ setLamp(mA,LAMP.blue); setLamp(mB,LAMP.yellow); }
+      else if(state==='drop'){ setLamp(mA,LAMP.blue); setLamp(mB,LAMP.green); }
+      else if(state==='return'){ setLamp(mA,LAMP.yellow); setLamp(mB,LAMP.blue); }
+    }
 
     var t=0; var progress=0; var phase='pickup'; var wait=0;
-    function frame(){
+    var params=new URLSearchParams(location.search);
+    var debugP=params.get('p');
+    var forceMove=params.get('move')==='1';
+    var speedMul = reduced ? 0.55 : 1;
+    var lastTs=0, frameCount=0;
+    function frame(ts){
       requestAnimationFrame(frame);
-      if(!reduced) t+=0.016;
+      if(!lastTs) lastTs=ts||0;
+      var dt=Math.min(0.05, Math.max(0.001, ((ts||lastTs)-lastTs)/1000 || 0.016));
+      lastTs=ts||lastTs;
+      t+=dt;
+      frameCount++;
+      if(frameCount%10===0){ hero.dataset.phase=phase; hero.dataset.progress=progress.toFixed(2); }
       // smooth camera
       yaw += (targetYaw-yaw)*0.05;
       pitch += (targetPitch-pitch)*0.05;
@@ -617,80 +851,118 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
       camera.lookAt(0,0,0);
       // keep ortho size responsive
       aspect=(W||1)/(H||1);
-      var dd = W<700 ? 10.5 : 10.8;
+      var dd = W<700 ? 13.2 : 14.6;
       camera.left=-dd*aspect; camera.right=dd*aspect; camera.top=dd; camera.bottom=-dd;
       camera.updateProjectionMatrix();
 
-      if(reduced){
-        var p=curve.getPointAt(0.45); var p2=curve.getPointAt(0.46);
-        van.position.set(p.x,0,p.z); van.rotation.y=Math.atan2(p2.x-p.x,p2.z-p.z)+Math.PI/2;
+      if(debugP!==null){
+        var dp=Math.max(0,Math.min(1,parseFloat(debugP)));
+        var p=curve.getPointAt(dp); var p2=curve.getPointAt(Math.min(1,dp+0.01));
+        van.position.set(p.x,0,p.z); van.rotation.y=Math.atan2(p2.x-p.x,p2.z-p.z)-Math.PI/2;
+        showWidget(dp<.1?'pickup':(dp>=.95?'done':(dp<.72?'road':'arriving')), 8+dp*90); setLamps(dp<.05?'pickup':(dp>=.95?'drop':'drive'));
         pkg.visible=false; if(van.userData.cargo) van.userData.cargo.visible=true;
-        renderer.render(scene,camera); return;
+        renderer.render(scene,camera); markWebglOk(); return;
       }
-
-      // animation state machine
+      // animation state machine (sempre a andar; reduced-motion só abranda)
       var cargoG=van.userData.cargo;
       if(phase==='pickup'){
-        wait+=0.016; setStatus(0);
+        wait+=dt*speedMul; setStatus(0); showWidget('pickup',6); setLamps('pickup');
         van.position.set(-8,0,6);
         // face the road
         var p0=curve.getPointAt(0); var p1=curve.getPointAt(0.02);
-        van.rotation.y=Math.atan2(p1.x-p0.x,p1.z-p0.z)+Math.PI/2;
+        van.rotation.y=Math.atan2(p1.x-p0.x,p1.z-p0.z)-Math.PI/2;
         van.position.y=Math.sin(t*2)*.02;
         pkg.visible=true; pkg.position.set(-8.8,.45+Math.abs(Math.sin(t*2))*0.08,6.8); pkg.rotation.y=t*0.8;
         if(cargoG) cargoG.visible=false;
-        if(wait>1.8){phase='drive'; wait=0; progress=0; if(cargoG) cargoG.visible=true; pkg.visible=false;}
+        if(wait>1.8){phase='drive'; wait=0; progress=0; if(cargoG) cargoG.visible=true; pkg.visible=false; sfxPickup(); sfxEngineStart(72); sfxArriveFired=false;}
       } else if(phase==='drive'){
-        progress += 0.0022; if(progress>1) progress=1;
-        setStatus(1);
+        progress += (dt/4.8)*speedMul; if(progress>1) progress=1;
+        setStatus(1); showWidget(progress<.72?'road':'arriving', 8+progress*90); setLamps('drive');
+        if(progress>.85&&!sfxArriveFired){ sfxArriveFired=true; sfxArrive(880); }
         var p=curve.getPointAt(progress);
         var p2=curve.getPointAt(Math.min(1,progress+0.01));
         van.position.set(p.x, Math.sin(t*5)*.015, p.z);
-        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) + Math.PI/2;
+        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) - Math.PI/2; // frente (+X: cabina/faróis) alinhada ao sentido de marcha
         if(cargoG) cargoG.visible=true;
         pkg.visible=false;
-        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= 0.08;});});
-        if(progress>=1){phase='drop'; wait=0;}
+        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= dt*5;});});
+        if(progress>=1){phase='drop'; wait=0; sfxEngineStop(); sfxSuccess();}
       } else if(phase==='drop'){
-        wait+=0.016; setStatus(2);
+        wait+=dt*speedMul; setStatus(2); showWidget('done',100); setLamps('drop');
         van.position.set(8,0,-6);
         var pe=curve.getPointAt(1); var pe2=curve.getPointAt(0.98);
-        van.rotation.y=Math.atan2(pe.x-pe2.x,pe.z-pe2.z)+Math.PI/2;
+        van.rotation.y=Math.atan2(pe.x-pe2.x,pe.z-pe2.z)-Math.PI/2;
         if(cargoG) cargoG.visible=false;
         pkg.visible=true;
         var drop=Math.min(1,wait/0.8);
         var py=1.2 + (0.45-1.2)*easeOut(drop);
         pkg.position.set(8+.6*drop,py,-6-0.8*drop); pkg.rotation.y += 0.02;
-        if(wait>2.2){phase='return'; wait=0; progress=0;}
+        if(wait>2.2){phase='return'; wait=0; progress=0; sfxEngineStart(54); sfxRetFired=false;}
       } else if(phase==='return'){
-        progress += 0.0032; if(progress>1) progress=1;
-        setStatus(1);
+        progress += (dt/4.8)*speedMul; if(progress>1) progress=1;
+        setStatus(1); showWidget('back', 96-progress*88); setLamps('return');
+        if(progress>.85&&!sfxRetFired){ sfxRetFired=true; sfxArrive(660); }
         var pr=1-progress;
         var p=curve.getPointAt(pr);
         var p2=curve.getPointAt(Math.max(0,pr-0.01));
         van.position.set(p.x, Math.sin(t*5)*.015, p.z);
-        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) + Math.PI/2;
+        van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) - Math.PI/2; // frente (+X: cabina/faróis) alinhada ao sentido de marcha
         pkg.visible=false; if(cargoG) cargoG.visible=false;
-        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= 0.1;});});
-        if(progress>=1){phase='pickup'; wait=0;}
+        wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= dt*6;});});
+        if(progress>=1){phase='pickup'; wait=0; sfxEngineStop(); sfxThud();}
       }
 
-      // pulse markers
-      mA.ring.scale.setScalar(1+Math.sin(t*2)*.08); mB.ring.scale.setScalar(1+Math.sin(t*2+1)*.08);
+      // pulse markers + vida ambiente (nuvens, árvores, rota, marcadores)
+      mA.ring.scale.setScalar(1+Math.sin(t*2)*.1); mB.ring.scale.setScalar(1+Math.sin(t*2+1)*.1);
+      mA.ball.position.y=1.9+Math.sin(t*2.2)*.14; mB.ball.position.y=1.9+Math.sin(t*2.2+1.2)*.14;
+      [mA,mB].forEach(function(mk,i){ var wave=Math.sin(t*3+i*1.4); var hs=1+wave*.22; mk.halo.scale.set(hs,hs,hs); mk.halo.material.opacity=.16+Math.max(0,wave)*.16; mk.halo.position.y=mk.ball.position.y; mk.lamp.position.y=mk.ball.position.y+.25; mk.lamp.intensity=1+Math.max(0,wave)*.7; });
+      clouds.forEach(function(c,i){ c.position.x+=dt*(.25+i*.07); if(c.position.x>16) c.position.x=-16; });
+      trees.forEach(function(g,i){ g.rotation.z=Math.sin(t*1.3+i)*.035; g.rotation.x=Math.cos(t*1.1+i*1.7)*.02; });
+      routeDots.forEach(function(d,i){ var wave=.5+.5*Math.sin(t*3-i*.45); d.material.opacity=.25+wave*.5; var s=1+wave*.35; d.scale.set(s,s,1); });
 
-      renderer.render(scene,camera);
+      renderer.render(scene,camera); markWebglOk();
     }
     function easeOut(x){return 1-Math.pow(1-x,3)}
 
-    // handle resize
-    addEventListener('resize', function(){rs();});
-    rs();
+    // ensure size after layout
+    rs(); setTimeout(rs,60); setTimeout(rs,300);
     // start
     requestAnimationFrame(frame);
 
   }
-  if(window.THREE){ try{ start3D(window.THREE); }catch(err){ console.warn('3D fallback',err); var c=document.getElementById('scene'); if(c) c.style.display='none'; var h=document.getElementById('hero'); h.style.background='linear-gradient(180deg,#F3F2EE,#E2DDD5)'; } }
-  else { var c=document.getElementById('scene'); if(c) c.style.display='none'; var h=document.getElementById('hero'); h.style.background='linear-gradient(180deg,#F3F2EE,#E2DDD5)'; }
+  if(window.THREE){ try{ start3D(window.THREE); }catch(err){ console.warn('3D fallback lit',err); var c=document.getElementById('scene'); if(c) c.style.display='none'; } }
+  else { var c=document.getElementById('scene'); if(c) c.style.display='none'; }
+  // se o 3D não arrancar, os widgets animam sozinhos sobre o mapa de reserva
+  setTimeout(function(){
+    var cv=document.getElementById('scene');
+    if(cv && cv.style.display!=='none' && document.getElementById('hero').classList.contains('webgl-ok')) return;
+    var seq=[
+      ['▣','Estamos a recolher a sua entrega','Entrega em processamento · a preparar no ponto A.',8,'Recolha'],
+      ['➤','Estamos a caminho','A levar a sua encomenda para o ponto B, em Luanda.',52,'A caminho'],
+      ['◎','Já chegamos!','Quase no destino — a preparar a entrega no ponto B.',92,'A chegar'],
+      ['✓','Entrega feita com sucesso','A MUDA resolve. Obrigado pela confiança!',100,'Entregue']
+    ], si=0, hm=document.getElementById('hwMain');
+    if(!hm) return;
+    function fbStep(){
+      var s=seq[si++%seq.length];
+      document.getElementById('hwIcon').textContent=s[0];
+      document.getElementById('hwIcon').style.background=(si%4===0)?'#1FA855':'var(--amber)';
+      document.getElementById('hwTitle').textContent=s[1];
+      document.getElementById('hwSub').textContent=s[2];
+      document.getElementById('hwBar').style.width=s[3]+'%';
+      document.getElementById('hwPct').textContent=s[3]+'%';
+      document.getElementById('hwStep').textContent=s[4];
+      // lâmpadas A/B do mapa: verde na chegada, azul/amarelo acesas à espera
+      var stage=(si-1+4)%4, lampCols=[['#22C55E','#2E8BFF','#fff','#fff'],['#2E8BFF','#F5AE08','#fff','#111'],['#2E8BFF','#F5AE08','#fff','#111'],['#2E8BFF','#22C55E','#fff','#fff']][stage];
+      [['A',lampCols[0],lampCols[2]],['B',lampCols[1],lampCols[3]]].forEach(function(p){
+        var r=document.getElementById('fbRing'+p[0]), g=document.getElementById('fbGlow'+p[0]), pl=document.getElementById('fbPlate'+p[0]), tx=document.getElementById('fbText'+p[0]);
+        if(r) r.setAttribute('stroke',p[1]); if(g) g.setAttribute('fill',p[1]); if(pl) pl.setAttribute('fill',p[1]); if(tx) tx.setAttribute('fill',p[2]);
+      });
+      hm.classList.remove('pop'); void hm.offsetWidth; hm.classList.add('pop');
+      setTimeout(fbStep, reduced?6000:3800);
+    }
+    fbStep();
+  },1200);
 })();
 </script>
 </body>
