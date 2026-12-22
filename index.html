@@ -384,42 +384,56 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
   function sfxEnter(e){
     sfxEv=e; if(!overScene(e.clientX,e.clientY)) return;
     if(!sfxEnsure()) return;
-    if(!sfxHover){ sfxHover=true; document.getElementById('hero').dataset.sfx='on'; sfxTone(380,760,.22,.09); sfxLastTick=performance.now(); }
+    if(!sfxHover){
+      sfxHover=true; document.getElementById('hero').dataset.sfx='on'; sfxTone(380,760,.22,.09); sfxLastTick=performance.now();
+      // se o rato entra a meio de uma fase, liga o som certo
+      if(sfxPhaseLast==='drive'){ sfxEngineStart(72); }
+      else if(sfxPhaseLast==='return'){ sfxEngineStart(54); }
+    }
   }
   function sfxOnMove(e){
     sfxEv=e;
-    if(overScene(e.clientX,e.clientY)){ if(!sfxHover) sfxEnter(e); else sfxMove(); }
-    else if(sfxHover){ sfxHover=false; document.getElementById('hero').dataset.sfx='off'; sfxTone(520,240,.16,.06); }
+    if(overScene(e.clientX,e.clientY)){ if(!sfxHover) sfxEnter(e); else { sfxMove(); sfxDrivingTick(); } }
+    else if(sfxHover){ sfxHover=false; document.getElementById('hero').dataset.sfx='off'; sfxEngineStop(); sfxTone(520,240,.16,.06); }
   }
   function sfxLeave(){
-    if(sfxHover){ sfxHover=false; var h=document.getElementById('hero'); if(h) h.dataset.sfx='off'; if(sfxCtx) sfxTone(520,240,.16,.06); }
+    if(sfxHover){ sfxHover=false; var h=document.getElementById('hero'); if(h) h.dataset.sfx='off'; sfxEngineStop(); if(sfxCtx) sfxTone(520,240,.16,.06); }
   }
-  // --- Composição SFX por fases da entrega ---
-  var sfxEng=null, sfxArriveFired=false, sfxRetFired=false;
+  // --- Composição SFX por fases da entrega (só quando o rato está sobre a cena) ---
+  var sfxEng=null, sfxArriveFired=false, sfxRetFired=false, sfxPhaseLast='';
+  function sfxCan(){ return sfxHover && !!sfxEnsure(); }
   function sfxEngineStart(base){
-    if(!sfxEnsure()||sfxEng) return;
+    if(sfxEng) return; if(!sfxCan()) return;
     var ctx=sfxCtx, o1=ctx.createOscillator(), o2=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain();
     o1.type='sawtooth'; o2.type='square'; o1.frequency.value=base; o2.frequency.value=base*0.5;
-    f.type='lowpass'; f.frequency.value=260; f.Q.value=2;
-    lfo.frequency.value=7; lg.gain.value=base*0.08; lfo.connect(lg); lg.connect(o1.frequency);
-    g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.04,ctx.currentTime+.5);
+    f.type='lowpass'; f.frequency.value=320; f.Q.value=2.5;
+    lfo.frequency.value=8; lg.gain.value=base*0.1; lfo.connect(lg); lg.connect(o1.frequency);
+    g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(.055,ctx.currentTime+.35);
     o1.connect(f); o2.connect(f); f.connect(g); g.connect(ctx.destination);
     o1.start(); o2.start(); lfo.start();
-    sfxEng={o1:o1,o2:o2,lfo:lfo,g:g};
+    sfxEng={o1:o1,o2:o2,lfo:lfo,g:g,base:base};
   }
   function sfxEngineStop(){
     if(!sfxEng||!sfxCtx) { sfxEng=null; return; }
     var e=sfxEng, t=sfxCtx.currentTime;
-    e.g.gain.cancelScheduledValues(t); e.g.gain.setValueAtTime(e.g.gain.value,t); e.g.gain.linearRampToValueAtTime(.0001,t+.25);
-    try{ e.o1.stop(t+.3); e.o2.stop(t+.3); e.lfo.stop(t+.3); }catch(err){}
+    try{
+      e.g.gain.cancelScheduledValues(t); e.g.gain.setValueAtTime(Math.max(.0001,e.g.gain.value),t); e.g.gain.exponentialRampToValueAtTime(.0001,t+.35);
+      e.o1.stop(t+.4); e.o2.stop(t+.4); e.lfo.stop(t+.4);
+    }catch(err){}
     sfxEng=null;
   }
-  function sfxPickup(){ sfxTone(170,65,.16,.16); sfxTone(920,700,.06,.07,'triangle',.05); sfxTone(380,760,.2,.06,'sine',.1); }
-  function sfxArrive(base){ sfxTone(base,base,.16,.1,'triangle'); sfxTone(base*1.5,base*1.5,.22,.1,'triangle',.11); }
-  function sfxThud(){ sfxTone(140,55,.14,.12); }
+  function sfxPickup(){ if(!sfxCan()) return; sfxTone(180,70,.18,.16); sfxTone(960,720,.07,.08,'triangle',.06); sfxTone(420,840,.22,.07,'sine',.12); }
+  function sfxArrive(base){ if(!sfxCan()) return; sfxTone(base,base*.9,.18,.11,'triangle'); sfxTone(base*1.5,base*1.4,.24,.11,'triangle',.12); sfxTone(220,110,.12,.07,'sine',.02); }
+  function sfxThud(){ if(!sfxCan()) return; sfxTone(140,55,.16,.13); sfxTone(90,45,.12,.07,'square',.03); }
   function sfxSuccess(){
-    [523,659,784,1047].forEach(function(fr,i){ sfxTone(fr,fr,.28,.11,'triangle',i*.09); });
+    if(!sfxCan()) return;
+    [523,659,784,1047].forEach(function(fr,i){ sfxTone(fr,fr*1.02,.28,.11,'triangle',i*.09); });
     sfxTone(1568,1568,.3,.05,'sine',.38); sfxTone(2093,2093,.34,.04,'sine',.47);
+  }
+  function sfxDrivingTick(){
+    if(!sfxCan()||!sfxEng||!sfxCtx) return;
+    var now=performance.now(); if(now-sfxLastTick<220) return; sfxLastTick=now;
+    sfxTone(120+Math.random()*40,70,.05,.018,'square');
   }
   document.addEventListener('pointermove', sfxOnMove, {passive:true});
   document.addEventListener('pointerleave', sfxLeave);
@@ -874,10 +888,11 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
         van.position.y=Math.sin(t*2)*.02;
         pkg.visible=true; pkg.position.set(-8.8,.45+Math.abs(Math.sin(t*2))*0.08,6.8); pkg.rotation.y=t*0.8;
         if(cargoG) cargoG.visible=false;
-        if(wait>1.8){phase='drive'; wait=0; progress=0; if(cargoG) cargoG.visible=true; pkg.visible=false; sfxPickup(); sfxEngineStart(72); sfxArriveFired=false;}
+        if(wait>1.8){phase='drive'; sfxPhaseLast='drive'; wait=0; progress=0; if(cargoG) cargoG.visible=true; pkg.visible=false; sfxPickup(); sfxEngineStart(72); sfxArriveFired=false;}
       } else if(phase==='drive'){
         progress += (dt/4.8)*speedMul; if(progress>1) progress=1;
         setStatus(1); showWidget(progress<.72?'road':'arriving', 8+progress*90); setLamps('drive');
+        sfxDrivingTick();
         if(progress>.85&&!sfxArriveFired){ sfxArriveFired=true; sfxArrive(880); }
         var p=curve.getPointAt(progress);
         var p2=curve.getPointAt(Math.min(1,progress+0.01));
@@ -886,7 +901,7 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
         if(cargoG) cargoG.visible=true;
         pkg.visible=false;
         wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= dt*5;});});
-        if(progress>=1){phase='drop'; wait=0; sfxEngineStop(); sfxSuccess();}
+        if(progress>=1){phase='drop'; sfxPhaseLast='drop'; wait=0; sfxEngineStop(); sfxSuccess();}
       } else if(phase==='drop'){
         wait+=dt*speedMul; setStatus(2); showWidget('done',100); setLamps('drop');
         van.position.set(8,0,-6);
@@ -897,10 +912,11 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
         var drop=Math.min(1,wait/0.8);
         var py=1.2 + (0.45-1.2)*easeOut(drop);
         pkg.position.set(8+.6*drop,py,-6-0.8*drop); pkg.rotation.y += 0.02;
-        if(wait>2.2){phase='return'; wait=0; progress=0; sfxEngineStart(54); sfxRetFired=false;}
+        if(wait>2.2){phase='return'; sfxPhaseLast='return'; wait=0; progress=0; sfxEngineStart(54); sfxRetFired=false;}
       } else if(phase==='return'){
         progress += (dt/4.8)*speedMul; if(progress>1) progress=1;
         setStatus(1); showWidget('back', 96-progress*88); setLamps('return');
+        sfxDrivingTick();
         if(progress>.85&&!sfxRetFired){ sfxRetFired=true; sfxArrive(660); }
         var pr=1-progress;
         var p=curve.getPointAt(pr);
@@ -909,7 +925,7 @@ footer{background:#0C0C0B;color:#A8A8A4;padding:44px 0 28px}
         van.rotation.y = Math.atan2(p2.x-p.x, p2.z-p.z) - Math.PI/2; // frente (+X: cabina/faróis) alinhada ao sentido de marcha
         pkg.visible=false; if(cargoG) cargoG.visible=false;
         wheels.forEach(function(w){w.children.forEach(function(c){c.rotation.y -= dt*6;});});
-        if(progress>=1){phase='pickup'; wait=0; sfxEngineStop(); sfxThud();}
+        if(progress>=1){phase='pickup'; sfxPhaseLast='pickup'; wait=0; sfxEngineStop(); sfxThud();}
       }
 
       // pulse markers + vida ambiente (nuvens, árvores, rota, marcadores)
